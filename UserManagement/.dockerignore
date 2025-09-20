@@ -1,0 +1,71 @@
+# Ignore build output directories
+/target/
+dist/
+build/
+out/
+
+# Ignore Java class files
+*.class
+
+# Ignore IDE/editor config
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ignore test sources (do not include in production image)
+src/test/
+
+# Ignore version control
+.git/
+.gitignore
+.svn/
+.hg/
+
+# Ignore environment and secret files
+.env*
+*.env
+*.pem
+*.key
+*.crt
+config.local.*
+*.local.yml
+
+# Ignore documentation and markdown files
+docs/
+*.md
+README*
+HELP.md
+
+# Ignore temporary and debug files
+tmp/
+temp/
+*.tmp
+debug/
+*.log
+
+# Ignore other language-specific artifacts (for completeness)
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+node_modules/
+npm-debug.log
+yarn-debug.log
+/vendor/
+*.test
+.go-cache/
+
+# Ignore local development directories
+.local/
+local/
+
+# Ignore Docker-related files (if not needed in build context)
+Dockerfile*
+docker-compose*
+
+# Exclude Maven wrapper and configuration from ignore (do not ignore .mvnw, .mvn/)
+# (No pattern needed, just a note)
+
+# End of .dockerignore

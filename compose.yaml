@@ -1,0 +1,88 @@
+services:
+  fayda-service:
+    build:
+      context: ./FaydaMicroservice
+      dockerfile: Dockerfile
+    container_name: fayda-service
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://fayda-db:5432/Fayda
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: new_password
+      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_PORT: 587
+      SPRING_MAIL_USERNAME: abem.tigist.c@gmail.com
+      SPRING_MAIL_PASSWORD: mmhsjfiuocsnxqow
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "true"
+    networks:
+      - appnet
+    depends_on:
+      - fayda-db
+  fayda-db:
+    image: postgres:latest
+    container_name: fayda-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: new_password
+      POSTGRES_DB: Fayda
+    ports:
+      - "5433:5432"
+    volumes:
+      - fayda_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - appnet
+  user-service:
+    build:
+      context: ./UserManagement
+      dockerfile: Dockerfile
+    container_name: user-service
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-db:5432/UserManagement
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: new_password
+    networks:
+      - appnet
+    depends_on:
+      - user-db
+  user-db:
+    image: postgres:latest
+    container_name: user-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: new_password
+      POSTGRES_DB: UserManagement
+    ports:
+      - "5434:5432"
+    volumes:
+      - user_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - appnet
+volumes:
+  user_data:
+    driver: local
+  fayda_data:
+    driver: local
+
+networks:
+  appnet:
+    driver: bridge

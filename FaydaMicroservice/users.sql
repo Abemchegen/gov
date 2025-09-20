@@ -1,0 +1,77 @@
+INSERT INTO
+    fayda (
+        fayda_id,
+        name,
+        father_name,
+        grand_father_name,
+        email,
+        date_of_birth,
+        region,
+        sex,
+        phone_number,
+        sub_city,
+        woreda,
+        picture_url,
+        otp
+    )
+VALUES
+    (
+        'A9F7K3L2M8N6P1Q4',
+        'Abem',
+        'Tigist',
+        'Chegen',
+        'abem.chegen@gmail.com',
+        '2002-10-07',
+        'Addis Ababa',
+        'Female',
+        '0911223344',
+        'Akaki Kality',
+        '09',
+        '8789759875894hjkhdf',
+        NULL
+    ),
+    (
+        'Z4X8C2V9B7N1M5L3',
+        'Nardos',
+        'Abebe',
+        'Kebede',
+        'tempnia945@gmail.com',
+        '2000-08-04',
+        'Addis Ababa',
+        'Male',
+        '0922334455',
+        'Nifas Silk Lafto',
+        '02',
+        '8789759875894hjkhdf',
+        NULL
+    ),
+    (
+        'Q7W2E9R4T6Y1U3I8',
+        'Tamirat',
+        'Misgun',
+        'Werku',
+        'abem.tigist.c@gmail.com',
+        '1995-03-04',
+        'Addis Ababa',
+        'Male',
+        '0933445566',
+        'Gulele',
+        '03',
+        '8789759875894hjkhdf',
+        NULL
+    ),
+    (
+        'H5J8K2L9M3N7B1V4',
+        'Hayle',
+        'Tamene',
+        'Abera',
+        'abem.tigist@aastustudent.edu.et',
+        '1967-11-23',
+        'Addis Ababa',
+        'Male',
+        '0944556677',
+        'Kolfe Keranio',
+        '04',
+        '8789759875894hjkhdf',
+        NULL
+    );
